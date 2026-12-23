@@ -1,0 +1,7 @@
+#!/bin/bash
+
+set -e -o pipefail
+
+log "Checking if $(basename "${0}") is healthy ..."
+curl --fail --max-time 5 --noproxy "*" --output /dev/null --show-error --silent http://127.0.0.1:9990/health/ready
+
