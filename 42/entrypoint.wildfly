@@ -4,12 +4,12 @@ set -e -o pipefail
 
 # Configure: wildfly
 if [[ ! -e "${EP_RUN:?}" ]] ; then
-	log "Configuring $(basename "${0}") for first run ..."
+	logger_info "Configuring $(basename "${0}") for first run ..."
 
 	# Generate passwords ...
 	generate_password wildfly
 
-	log "Creating admin user ..."
+	logger_info "Creating admin user ..."
 	runuser --user wildfly -- "${WILDFLY_HOME:?}/bin/add-user.sh" admin "${WILDFLY_PASSWORD:?}"
 fi
 
